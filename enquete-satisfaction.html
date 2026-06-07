@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enquête de Satisfaction – Limitless Influence</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ===========================
+       RESET & BASE
+    =========================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #0B1F3A;
+      --blue:   #2563EB;
+      --blue-light: #3B82F6;
+      --blue-pale:  #EFF6FF;
+      --white:  #FFFFFF;
+      --grey:   #F5F7FA;
+      --grey-2: #E8ECF0;
+      --grey-3: #94A3B8;
+      --text:   #1E293B;
+      --text-light: #64748B;
+      --success: #10B981;
+      --radius: 16px;
+      --shadow: 0 4px 24px rgba(11,31,58,.10);
+      --shadow-lg: 0 8px 40px rgba(11,31,58,.16);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--grey);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ===========================
+       HEADER / HERO
+    =========================== */
+    .site-header {
+      width: 100%;
+      background: var(--navy);
+      padding: 28px 24px 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .site-header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(37,99,235,.45) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .logo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.14);
+      padding: 8px 18px;
+      border-radius: 100px;
+      margin-bottom: 24px;
+    }
+
+    .logo-badge .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #60A5FA;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%,100% { transform: scale(1); opacity: 1; }
+      50%      { transform: scale(1.4); opacity: .6; }
+    }
+
+    .logo-badge span {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: .8rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #93C5FD;
+    }
+
+    .site-header h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .site-header h1 span { color: #60A5FA; }
+
+    .site-header p.sub {
+      font-size: 1rem;
+      color: #93C5FD;
+      max-width: 480px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* ===========================
+       PROGRESS BAR
+    =========================== */
+    .progress-wrap {
+      width: 100%;
+      background: rgba(255,255,255,.12);
+      height: 4px;
+      position: absolute;
+      bottom: 0; left: 0;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #60A5FA, #2563EB);
+      border-radius: 0 4px 4px 0;
+      transition: width .5s cubic-bezier(.4,0,.2,1);
+    }
+
+    .progress-label {
+      position: absolute;
+      bottom: 12px;
+      right: 24px;
+      font-size: .75rem;
+      color: rgba(255,255,255,.55);
+      font-weight: 500;
+    }
+
+    /* ===========================
+       MAIN CARD CONTAINER
+    =========================== */
+    .survey-container {
+      width: 100%;
+      max-width: 720px;
+      padding: 0 16px 64px;
+      margin-top: -48px;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* ===========================
+       STEPS
+    =========================== */
+    .step {
+      display: none;
+      animation: fadeSlide .4s ease both;
+    }
+
+    .step.active { display: block; }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===========================
+       INTRO CARD
+    =========================== */
+    .intro-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      padding: 40px 48px;
+      margin-bottom: 24px;
+    }
+
+    .intro-card .tag {
+      display: inline-block;
+      background: var(--blue-pale);
+      color: var(--blue);
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+
+    .intro-card h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 16px;
+    }
+
+    .intro-card p {
+      color: var(--text-light);
+      line-height: 1.75;
+      font-size: .95rem;
+    }
+
+    .intro-meta {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--grey-2);
+    }
+
+    .intro-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .82rem;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    .intro-meta-item svg { flex-shrink: 0; }
+
+    /* ===========================
+       QUESTION CARD
+    =========================== */
+    .q-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 32px 36px;
+      margin-bottom: 16px;
+      border: 1.5px solid transparent;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    .q-card:focus-within {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 4px rgba(37,99,235,.09), var(--shadow);
+    }
+
+    .q-number {
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 8px;
+    }
+
+    .q-label {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 22px;
+      line-height: 1.4;
+    }
+
+    .required-star { color: #EF4444; margin-left: 3px; }
+
+    /* ===========================
+       PART SEPARATOR
+    =========================== */
+    .part-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 28px 0 16px;
+    }
+
+    .part-header .part-num {
+      width: 36px; height: 36px;
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: .85rem;
+      flex-shrink: 0;
+    }
+
+    .part-header h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .part-header .line {
+      flex: 1;
+      height: 1.5px;
+      background: var(--grey-2);
+    }
+
+    /* ===========================
+       RADIO / SELECT BUTTONS
+    =========================== */
+    .radio-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .radio-option {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 18px;
+      border: 1.5px solid var(--grey-2);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all .18s ease;
+      font-size: .92rem;
+      color: var(--text);
+      user-select: none;
+    }
+
+    .radio-option:hover {
+      border-color: var(--blue-light);
+      background: var(--blue-pale);
+    }
+
+    .radio-option input[type="radio"] { display: none; }
+
+    .radio-option .radio-circle {
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      border: 2px solid var(--grey-3);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: all .18s ease;
+    }
+
+    .radio-option .radio-circle::after {
+      content: '';
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--blue);
+      transform: scale(0);
+      transition: transform .18s ease;
+    }
+
+    .radio-option.selected {
+      border-color: var(--blue);
+      background: var(--blue-pale);
+      font-weight: 500;
+    }
+
+    .radio-option.selected .radio-circle {
+      border-color: var(--blue);
+    }
+
+    .radio-option.selected .radio-circle::after {
+      transform: scale(1);
+    }
+
+    /* ===========================
+       CHECKBOXES
+    =========================== */
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 10px;
+    }
+
+    .check-option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border: 1.5px solid var(--grey-2);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all .18s ease;
+      font-size: .88rem;
+      color: var(--text);
+      user-select: none;
+    }
+
+    .check-option:hover {
+      border-color: var(--blue-light);
+      background: var(--blue-pale);
+    }
+
+    .check-option input[type="checkbox"] { display: none; }
+
+    .check-box {
+      width: 20px; height: 20px;
+      border-radius: 5px;
+      border: 2px solid var(--grey-3);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: all .18s ease;
+    }
+
+    .check-box svg { opacity: 0; transition: opacity .15s; }
+
+    .check-option.checked {
+      border-color: var(--blue);
+      background: var(--blue-pale);
+      font-weight: 500;
+    }
+
+    .check-option.checked .check-box {
+      background: var(--blue);
+      border-color: var(--blue);
+    }
+
+    .check-option.checked .check-box svg { opacity: 1; }
+
+    /* ===========================
+       STAR RATING
+    =========================== */
+    .star-rating {
+      display: flex;
+      gap: 8px;
+    }
+
+    .star-rating .star {
+      font-size: 2rem;
+      color: var(--grey-2);
+      cursor: pointer;
+      transition: color .15s, transform .15s;
+      line-height: 1;
+    }
+
+    .star-rating .star:hover,
+    .star-rating .star.lit {
+      color: #F59E0B;
+    }
+
+    .star-rating .star:hover { transform: scale(1.18); }
+
+    .star-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: .72rem;
+      color: var(--grey-3);
+      margin-top: 6px;
+      font-weight: 500;
+    }
+
+    /* ===========================
+       NPS SCORE
+    =========================== */
+    .nps-grid {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nps-btn {
+      width: 52px; height: 52px;
+      border-radius: 10px;
+      border: 1.5px solid var(--grey-2);
+      background: var(--white);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--text-light);
+      cursor: pointer;
+      transition: all .18s ease;
+      flex-shrink: 0;
+    }
+
+    .nps-btn:hover { border-color: var(--blue-light); background: var(--blue-pale); color: var(--blue); }
+
+    .nps-btn.selected-nps { background: var(--blue); border-color: var(--blue); color: var(--white); }
+
+    .nps-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: .72rem;
+      color: var(--grey-3);
+      margin-top: 10px;
+      font-weight: 500;
+    }
+
+    /* ===========================
+       TEXTAREA & INPUT
+    =========================== */
+    textarea, input[type="text"] {
+      width: 100%;
+      border: 1.5px solid var(--grey-2);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-family: 'Inter', sans-serif;
+      font-size: .92rem;
+      color: var(--text);
+      resize: vertical;
+      transition: border-color .2s;
+      background: var(--grey);
+      outline: none;
+    }
+
+    textarea:focus, input[type="text"]:focus {
+      border-color: var(--blue);
+      background: var(--white);
+    }
+
+    textarea { min-height: 110px; }
+
+    /* ===========================
+       ERROR MESSAGE
+    =========================== */
+    .error-msg {
+      display: none;
+      color: #EF4444;
+      font-size: .78rem;
+      font-weight: 500;
+      margin-top: 8px;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .error-msg.visible { display: flex; }
+
+    /* ===========================
+       NAVIGATION BUTTONS
+    =========================== */
+    .btn-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 28px;
+      border-radius: 10px;
+      font-family: 'Poppins', sans-serif;
+      font-size: .92rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all .2s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: var(--white);
+      box-shadow: 0 4px 14px rgba(37,99,235,.35);
+    }
+
+    .btn-primary:hover {
+      background: #1D4ED8;
+      box-shadow: 0 6px 20px rgba(37,99,235,.45);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--white);
+      color: var(--navy);
+      border: 1.5px solid var(--grey-2);
+    }
+
+    .btn-secondary:hover {
+      background: var(--grey);
+      border-color: var(--navy);
+    }
+
+    .btn-send {
+      background: linear-gradient(135deg, #059669, #10B981);
+      color: var(--white);
+      padding: 15px 36px;
+      font-size: 1rem;
+      box-shadow: 0 4px 14px rgba(16,185,129,.35);
+    }
+
+    .btn-send:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(16,185,129,.45);
+    }
+
+    /* ===========================
+       RECAP TABLE
+    =========================== */
+    .recap-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 32px 36px;
+      margin-bottom: 16px;
+    }
+
+    .recap-card h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .recap-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .88rem;
+    }
+
+    .recap-table th {
+      text-align: left;
+      padding: 10px 12px;
+      background: var(--grey);
+      color: var(--text-light);
+      font-weight: 600;
+      font-size: .75rem;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+    }
+
+    .recap-table th:first-child { border-radius: 8px 0 0 8px; }
+    .recap-table th:last-child  { border-radius: 0 8px 8px 0; }
+
+    .recap-table td {
+      padding: 12px 12px;
+      border-bottom: 1px solid var(--grey-2);
+      color: var(--text);
+      vertical-align: top;
+    }
+
+    .recap-table tr:last-child td { border-bottom: none; }
+
+    .recap-table td:first-child {
+      font-weight: 500;
+      color: var(--text-light);
+      width: 40%;
+    }
+
+    /* ===========================
+       SCORE CARDS
+    =========================== */
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .score-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px 20px;
+      text-align: center;
+      border-top: 3px solid var(--blue);
+    }
+
+    .score-card.nps-card { border-top-color: #8B5CF6; }
+    .score-card.sat-card { border-top-color: var(--success); }
+
+    .score-card .score-val {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .score-card .score-label {
+      font-size: .78rem;
+      color: var(--text-light);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+    }
+
+    .score-card .score-badge {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 4px 12px;
+      border-radius: 100px;
+      font-size: .75rem;
+      font-weight: 600;
+    }
+
+    /* ===========================
+       THANK YOU SCREEN
+    =========================== */
+    .thank-you {
+      text-align: center;
+      padding: 48px 32px;
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .thank-you .checkmark {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #059669, #10B981);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 28px;
+      animation: popIn .5s cubic-bezier(.36,1.5,.6,1) both;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+
+    .thank-you h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .thank-you p {
+      color: var(--text-light);
+      line-height: 1.7;
+      max-width: 440px;
+      margin: 0 auto 10px;
+    }
+
+    .thank-you .quote {
+      margin-top: 28px;
+      padding: 20px 28px;
+      background: var(--navy);
+      border-radius: 12px;
+      color: #93C5FD;
+      font-style: italic;
+      font-size: .95rem;
+      line-height: 1.6;
+      max-width: 440px;
+      margin-left: auto; margin-right: auto;
+    }
+
+    .thank-you .team {
+      margin-top: 20px;
+      font-weight: 600;
+      color: var(--navy);
+      font-size: .88rem;
+    }
+
+    /* ===========================
+       FOOTER
+    =========================== */
+    .site-footer {
+      width: 100%;
+      text-align: center;
+      padding: 24px;
+      font-size: .78rem;
+      color: var(--grey-3);
+    }
+
+    /* ===========================
+       RESPONSIVE
+    =========================== */
+    @media (max-width: 640px) {
+      .intro-card, .q-card, .recap-card { padding: 24px 20px; }
+      .nps-btn { width: 44px; height: 44px; font-size: .9rem; }
+      .checkbox-grid { grid-template-columns: 1fr 1fr; }
+      .btn { padding: 12px 20px; font-size: .85rem; }
+      .score-grid { grid-template-columns: 1fr 1fr; }
+      .thank-you { padding: 36px 20px; }
+    }
+
+    @media (max-width: 400px) {
+      .nps-grid { gap: 4px; }
+      .nps-btn { width: 36px; height: 36px; font-size: .78rem; border-radius: 7px; }
+      .checkbox-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ==============================
+     HEADER
+============================== -->
+<header class="site-header">
+  <div class="logo-badge">
+    <span class="dot"></span>
+    <span>Limitless Influence</span>
+  </div>
+  <h1>Enquête de <span>Satisfaction</span><br>Client</h1>
+  <p class="sub">Votre avis nous aide à améliorer continuellement nos services.</p>
+
+  <div class="progress-wrap">
+    <div class="progress-bar" id="progressBar" style="width:0%"></div>
+  </div>
+  <div class="progress-label" id="progressLabel">Étape 1 / 7</div>
+</header>
+
+<!-- ==============================
+     SURVEY CONTAINER
+============================== -->
+<main class="survey-container">
+
+  <!-- ===== STEP 0 : INTRODUCTION ===== -->
+  <div class="step active" id="step-0">
+    <div class="intro-card">
+      <span class="tag">Démarche qualité</span>
+      <h2>Bonjour et bienvenue !</h2>
+      <p>
+        Dans le cadre de notre démarche qualité, nous souhaitons recueillir votre avis
+        sur les prestations réalisées par <strong>Limitless Influence</strong>.<br><br>
+        Ce questionnaire est <strong>anonyme</strong> et ne prendra que quelques minutes.
+        Vos réponses nous permettront d'améliorer continuellement la qualité de nos services
+        et de mieux répondre à vos attentes.<br><br>
+        Merci pour votre participation.
+      </p>
+      <div class="intro-meta">
+        <div class="intro-meta-item">
+          <svg width="16" height="16" fill="none" stroke="#2563EB" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          3 à 5 minutes
+        </div>
+        <div class="intro-meta-item">
+          <svg width="16" height="16" fill="none" stroke="#2563EB" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+          100% anonyme
+        </div>
+        <div class="intro-meta-item">
+          <svg width="16" height="16" fill="none" stroke="#2563EB" stroke-width="2" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
+          12 questions
+        </div>
+      </div>
+    </div>
+    <div class="btn-row" style="justify-content:flex-end">
+      <button class="btn btn-primary" onclick="goNext(0)">
+        Commencer l'enquête
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== STEP 1 : Satisfaction Générale (Q1–Q5) ===== -->
+  <div class="step" id="step-1">
+    <div class="part-header">
+      <div class="part-num">1</div>
+      <h3>Satisfaction Générale</h3>
+      <div class="line"></div>
+    </div>
+
+    <!-- Q1 -->
+    <div class="q-card" id="card-q1">
+      <div class="q-number">Question 1 / 12</div>
+      <div class="q-label">Êtes-vous satisfait(e) de votre expérience globale avec Limitless Influence ?<span class="required-star">*</span></div>
+      <div class="radio-grid" id="q1">
+        <label class="radio-option" onclick="selectRadio(this,'q1','Très satisfait')"><input type="radio" name="q1" value="Très satisfait"><span class="radio-circle"></span>Très satisfait</label>
+        <label class="radio-option" onclick="selectRadio(this,'q1','Satisfait')"><input type="radio" name="q1" value="Satisfait"><span class="radio-circle"></span>Satisfait</label>
+        <label class="radio-option" onclick="selectRadio(this,'q1','Moyennement satisfait')"><input type="radio" name="q1" value="Moyennement satisfait"><span class="radio-circle"></span>Moyennement satisfait</label>
+        <label class="radio-option" onclick="selectRadio(this,'q1','Peu satisfait')"><input type="radio" name="q1" value="Peu satisfait"><span class="radio-circle"></span>Peu satisfait</label>
+        <label class="radio-option" onclick="selectRadio(this,'q1','Pas satisfait')"><input type="radio" name="q1" value="Pas satisfait"><span class="radio-circle"></span>Pas satisfait</label>
+      </div>
+      <div class="error-msg" id="err-q1"><svg width="13" height="13" fill="#EF4444" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>Veuillez sélectionner une réponse.</div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="q-card" id="card-q2">
+      <div class="q-number">Question 2 / 12</div>
+      <div class="q-label">Comment évaluez-vous la qualité globale de nos prestations ?<span class="required-star">*</span></div>
+      <div class="star-rating" id="stars-q2" data-value="0">
+        <span class="star" onclick="setStar('q2',1)">★</span>
+        <span class="star" onclick="setStar('q2',2)">★</span>
+        <span class="star" onclick="setStar('q2',3)">★</span>
+        <span class="star" onclick="setStar('q2',4)">★</span>
+        <span class="star" onclick="setStar('q2',5)">★</span>
+      </div>
+      <div class="star-labels"><span>Insuffisant</span><span>Excellent</span></div>
+      <div class="error-msg" id="err-q2"><svg width="13" height="13" fill="#EF4444" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>Veuillez donner une note.</div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="q-card" id="card-q3">
+      <div class="q-number">Question 3 / 12</div>
+      <div class="q-label">Comment évaluez-vous notre réactivité ?<span class="required-star">*</span></div>
+      <div class="star-rating" id="stars-q3" data-value="0">
+        <span class="star" onclick="setStar('q3',1)">★</span>
+        <span class="star" onclick="setStar('q3',2)">★</span>
+        <span class="star" onclick="setStar('q3',3)">★</span>
+        <span class="star" onclick="setStar('q3',4)">★</span>
+        <span class="star" onclick="setStar('q3',5)">★</span>
+      </div>
+      <div class="star-labels"><span>Insuffisant</span><span>Excellent</span></div>
+      <div class="error-msg" id="err-q3"><svg width="13" height="13" fill="#EF4444" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>Veuillez donner une note.</div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="q-card" id="card-q4">
+      <div class="q-number">Question 4 / 12</div>
+      <div class="q-label">Comment évaluez-vous la qualité de nos échanges ?<span class="required-star">*</span></div>
+      <div class="star-rating" id="stars-q4" data-value="0">
+        <span class="star" onclick="setStar('q4',1)">★</span>
+        <span class="star" onclick="setStar('q4',2)">★</span>
+        <span class="star" onclick="setStar('q4',3)">★</span>
+        <span class="star" onclick="setStar('q4',4)">★</span>
+        <span class="star" onclick="setStar('q4',5)">★</span>
+      </div>
+      <div class="star-labels"><span>Insuffisant</span><span>Excellent</span></div>
+      <div class="error-msg" id="err-q4"><svg width="13" height="13" fill="#EF4444" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>Veuillez donner une note.</div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="q-card" id="card-q5">
+      <div class="q-number">Question 5 / 12</div>
+      <div class="q-label">Les résultats obtenus correspondent-ils à vos attentes ?<span class="required-star">*</span></div>
+      <div class="radio-grid" id="q5">
+        <label class="radio-option" onclick="selectRadio(this,'q5','Tout à fait')"><input type="radio" name="q5" value="Tout à fait"><span class="radio-circle"></span>Tout à fait</label>
+        <label class="radio-option" onclick="selectRadio(this,'q5','En grande partie')"><input type="radio" name="q5" value="En grande partie"><span class="radio-circle"></span>En grande partie</label>
+        <label class="radio-option" onclick="selectRadio(this,'q5','Moyennement')"><input type="radio" name="q5" value="Moyennement"><span class="radio-circle"></span>Moyennement</label>
+        <label class="radio-option" onclick="selectRadio(this,'q5','Peu')"><input type="radio" name="q5" value="Peu"><span class="radio-circle"></span>Peu</label>
+        <label class="radio-option" onclick="selectRadio(this,'q5','Pas du tout')"><input type="radio" name="q5" value="Pas du tout"><span class="radio-circle"></span>Pas du tout</label>
+      </div>
+      <div class="error-msg" id="err-q5"><svg width="13" height="13" fill="#EF4444" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>Veuillez sélectionner une réponse.</div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="goPrev(1)">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Précédent
+      </button>
+      <button class="btn btn-primary" onclick="goNext(1)">
+        Suivant
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== STEP 2 : Services (Q6) ===== -->
+  <div class="step" id="step-2">
+    <div class="part-header">
+      <div class="part-num">2</div>
+      <h3>Services utilisés</h3>
+      <div class="line"></div>
+    </div>
+
+    <div class="q-card" id="card-q6">
+      <div class="q-number">Question 6 / 12</div>
+      <div class="q-label">Quels services avez-vous utilisés ?<span class="required-star">*</span></div>
+      <div class="checkbox-grid" id="q6">
+        <label class="check-option" onclick="toggleCheck(this,'q6')">
+          <input type="checkbox" value="Réseaux sociaux">
+          <span class="check-box"><svg width="11" height="9" fill="none" stroke="#fff" stroke-width="2.5" viewBox="0 0 11 9"><polyline points="1 4.5 4 7.5 10 1"/></svg></span>
+          Réseaux sociaux
+        </label>
+        <label class="check-option" onclick="toggleCheck(this,'q6')">
+          <input type="checkbox" value="Création de contenu">
+          <span class="check-box"><svg width="11" height="9" fill="none" stroke="#fff" stroke-width="2.5" viewBox="0 0 11 9"><polyline points="1 4.5 4 7.5 10 1"/></svg></span>
+          Création de contenu
+        </label>
+        <label class="check-option" onclick="toggleCheck(this,'q6')">
+          <input type="checkbox" value="Site internet">
+          <span class="check-box"><svg width="11" height="9" fill="none" stroke="#fff" stroke-width="2.5" viewBox="0 0 11 9"><polyline points="1 4.5 4 7.5 10 1"/></svg></span>
+          Site internet
+        </label>
+        <label class="check-option" onclick="toggleCheck(this,'q6')">
+          <input type="checkbox" value="Référencement Google">
+          <span class="check-box"><svg width="11" height="9" fill="none" stroke="#fff" stroke-width="2.5" viewBox="0 0 11 9"><polyline points="1 4.5 4 7.5 10 1"/></svg></span>
+          Référencement Google
+        </label>
+        <label class="check-option" onclick="toggleCheck(this,'q6')">
+          <input type="checkbox" value="Publicité digitale">
+          <span class="check-box"><svg width="11" height="9" fill="none" stroke="#fff" stroke-width="2.5" viewBox="0 0 11 9"><polyline points="1 4.5 4 7.5 10 1"/></svg></span>
+          Publicité digitale
+        </label>
+        <label class="check-option" onclick="toggleCheck(this,'q6')">
+          <input type="checkbox" value="Intelligence artificielle">
+          <span class="check-box"><svg width="11" height="9" fill="none" stroke="#fff" stroke-width="2.5" viewBox="0 0 11 9"><polyline points="1 4.5 4 7.5 10 1"/></svg></span>
+          Intelligence artificielle
+        </label>
+        <label class="check-option" onclick="toggleCheck(this,'q6')">
+          <input type="checkbox" value="ERP / CRM">
+          <span class="check-box"><svg width="11" height="9" fill="none" stroke="#fff" stroke-width="2.5" viewBox="0 0 11 9"><polyline points="1 4.5 4 7.5 10 1"/></svg></span>
+          ERP / CRM
+        </label>
+        <label class="check-option" onclick="toggleCheck(this,'q6')">
+          <input type="checkbox" value="Automatisation">
+          <span class="check-box"><svg width="11" height="9" fill="none" stroke="#fff" stroke-width="2.5" viewBox="0 0 11 9"><polyline points="1 4.5 4 7.5 10 1"/></svg></span>
+          Automatisation
+        </label>
+        <label class="check-option" onclick="toggleCheck(this,'q6')">
+          <input type="checkbox" value="Autre">
+          <span class="check-box"><svg width="11" height="9" fill="none" stroke="#fff" stroke-width="2.5" viewBox="0 0 11 9"><polyline points="1 4.5 4 7.5 10 1"/></svg></span>
+          Autre
+        </label>
+      </div>
+      <div class="error-msg" id="err-q6"><svg width="13" height="13" fill="#EF4444" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>Veuillez sélectionner au moins un service.</div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="goPrev(2)">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Précédent
+      </button>
+      <button class="btn btn-primary" onclick="goNext(2)">
+        Suivant
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== STEP 3 : Recommandation (Q7–Q8) ===== -->
+  <div class="step" id="step-3">
+    <div class="part-header">
+      <div class="part-num">3</div>
+      <h3>Recommandation</h3>
+      <div class="line"></div>
+    </div>
+
+    <!-- Q7 NPS -->
+    <div class="q-card" id="card-q7">
+      <div class="q-number">Question 7 / 12</div>
+      <div class="q-label">Quelle est la probabilité que vous recommandiez Limitless Influence à un proche ou à une entreprise ?<span class="required-star">*</span></div>
+      <div class="nps-grid" id="nps-grid">
+        <button class="nps-btn" onclick="setNPS(0)">0</button>
+        <button class="nps-btn" onclick="setNPS(1)">1</button>
+        <button class="nps-btn" onclick="setNPS(2)">2</button>
+        <button class="nps-btn" onclick="setNPS(3)">3</button>
+        <button class="nps-btn" onclick="setNPS(4)">4</button>
+        <button class="nps-btn" onclick="setNPS(5)">5</button>
+        <button class="nps-btn" onclick="setNPS(6)">6</button>
+        <button class="nps-btn" onclick="setNPS(7)">7</button>
+        <button class="nps-btn" onclick="setNPS(8)">8</button>
+        <button class="nps-btn" onclick="setNPS(9)">9</button>
+        <button class="nps-btn" onclick="setNPS(10)">10</button>
+      </div>
+      <div class="nps-labels">
+        <span>Pas du tout probable</span>
+        <span>Très probable</span>
+      </div>
+      <div class="error-msg" id="err-q7"><svg width="13" height="13" fill="#EF4444" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>Veuillez sélectionner une note de 0 à 10.</div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="q-card">
+      <div class="q-number">Question 8 / 12</div>
+      <div class="q-label">Pourquoi avez-vous attribué cette note ?</div>
+      <textarea id="q8" placeholder="Expliquez votre choix en quelques mots…"></textarea>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="goPrev(3)">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Précédent
+      </button>
+      <button class="btn btn-primary" onclick="goNext(3)">
+        Suivant
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== STEP 4 : Amélioration (Q9–Q11) ===== -->
+  <div class="step" id="step-4">
+    <div class="part-header">
+      <div class="part-num">4</div>
+      <h3>Axes d'amélioration</h3>
+      <div class="line"></div>
+    </div>
+
+    <!-- Q9 -->
+    <div class="q-card" id="card-q9">
+      <div class="q-number">Question 9 / 12</div>
+      <div class="q-label">Qu'avez-vous le plus apprécié ?<span class="required-star">*</span></div>
+      <div class="checkbox-grid" id="q9">
+        <label class="check-option" onclick="toggleCheck(this,'q9')">
+          <input type="checkbox" value="Qualité du travail">
+          <span class="check-box"><svg width="11" height="9" fill="none" stroke="#fff" stroke-width="2.5" viewBox="0 0 11 9"><polyline points="1 4.5 4 7.5 10 1"/></svg></span>
+          Qualité du travail
+        </label>
+        <label class="check-option" onclick="toggleCheck(this,'q9')">
+          <input type="checkbox" value="Réactivité">
+          <span class="check-box"><svg width="11" height="9" fill="none" stroke="#fff" stroke-width="2.5" viewBox="0 0 11 9"><polyline points="1 4.5 4 7.5 10 1"/></svg></span>
+          Réactivité
+        </label>
+        <label class="check-option" onclick="toggleCheck(this,'q9')">
+          <input type="checkbox" value="Accompagnement">
+          <span class="check-box"><svg width="11" height="9" fill="none" stroke="#fff" stroke-width="2.5" viewBox="0 0 11 9"><polyline points="1 4.5 4 7.5 10 1"/></svg></span>
+          Accompagnement
+        </label>
+        <label class="check-option" onclick="toggleCheck(this,'q9')">
+          <input type="checkbox" value="Résultats obtenus">
+          <span class="check-box"><svg width="11" height="9" fill="none" stroke="#fff" stroke-width="2.5" viewBox="0 0 11 9"><polyline points="1 4.5 4 7.5 10 1"/></svg></span>
+          Résultats obtenus
+        </label>
+        <label class="check-option" onclick="toggleCheck(this,'q9')">
+          <input type="checkbox" value="Innovation">
+          <span class="check-box"><svg width="11" height="9" fill="none" stroke="#fff" stroke-width="2.5" viewBox="0 0 11 9"><polyline points="1 4.5 4 7.5 10 1"/></svg></span>
+          Innovation
+        </label>
+        <label class="check-option" onclick="toggleCheck(this,'q9')">
+          <input type="checkbox" value="Disponibilité">
+          <span class="check-box"><svg width="11" height="9" fill="none" stroke="#fff" stroke-width="2.5" viewBox="0 0 11 9"><polyline points="1 4.5 4 7.5 10 1"/></svg></span>
+          Disponibilité
+        </label>
+        <label class="check-option" onclick="toggleCheck(this,'q9')">
+          <input type="checkbox" value="Conseils">
+          <span class="check-box"><svg width="11" height="9" fill="none" stroke="#fff" stroke-width="2.5" viewBox="0 0 11 9"><polyline points="1 4.5 4 7.5 10 1"/></svg></span>
+          Conseils
+        </label>
+        <label class="check-option" onclick="toggleCheck(this,'q9')">
+          <input type="checkbox" value="Autre">
+          <span class="check-box"><svg width="11" height="9" fill="none" stroke="#fff" stroke-width="2.5" viewBox="0 0 11 9"><polyline points="1 4.5 4 7.5 10 1"/></svg></span>
+          Autre
+        </label>
+      </div>
+      <div class="error-msg" id="err-q9"><svg width="13" height="13" fill="#EF4444" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>Veuillez sélectionner au moins un élément.</div>
+    </div>
+
+    <!-- Q10 -->
+    <div class="q-card">
+      <div class="q-number">Question 10 / 12</div>
+      <div class="q-label">Quels points pourrions-nous améliorer ?</div>
+      <textarea id="q10" placeholder="Partagez vos suggestions d'amélioration…"></textarea>
+    </div>
+
+    <!-- Q11 -->
+    <div class="q-card">
+      <div class="q-number">Question 11 / 12</div>
+      <div class="q-label">Avez-vous des suggestions ou remarques ?</div>
+      <textarea id="q11" placeholder="Toute remarque est la bienvenue…"></textarea>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="goPrev(4)">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Précédent
+      </button>
+      <button class="btn btn-primary" onclick="goNext(4)">
+        Suivant
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== STEP 5 : Témoignage (Q12) ===== -->
+  <div class="step" id="step-5">
+    <div class="part-header">
+      <div class="part-num">5</div>
+      <h3>Témoignage</h3>
+      <div class="line"></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-number">Question 12 / 12</div>
+      <div class="q-label">Accepteriez-vous de laisser un témoignage sur votre expérience avec Limitless Influence ?</div>
+      <textarea id="q12" placeholder="Votre témoignage (optionnel) — il pourrait être partagé sur notre site ou nos réseaux…" style="min-height:140px"></textarea>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="goPrev(5)">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Précédent
+      </button>
+      <button class="btn btn-primary" onclick="goNext(5)">
+        Voir le récapitulatif
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== STEP 6 : RÉCAPITULATIF & ENVOI ===== -->
+  <div class="step" id="step-6">
+
+    <!-- Scores -->
+    <div class="score-grid" id="scoreGrid">
+      <!-- filled by JS -->
+    </div>
+
+    <!-- Recap table -->
+    <div class="recap-card">
+      <h3>
+        <svg width="18" height="18" fill="none" stroke="#2563EB" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        Récapitulatif de vos réponses
+      </h3>
+      <table class="recap-table">
+        <thead>
+          <tr><th>Question</th><th>Réponse</th></tr>
+        </thead>
+        <tbody id="recapBody">
+          <!-- filled by JS -->
+        </tbody>
+      </table>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="goPrev(6)">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Modifier
+      </button>
+      <button class="btn btn-send" onclick="submitForm()">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        Envoyer mon enquête
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== STEP 7 : MERCI ===== -->
+  <div class="step" id="step-7">
+    <div class="thank-you">
+      <div class="checkmark">
+        <svg width="36" height="36" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <h2>Merci pour votre participation !</h2>
+      <p>Votre avis contribue directement à l'amélioration de nos services.</p>
+      <p>Nous prenons chaque retour en compte afin d'offrir une expérience toujours plus qualitative.</p>
+      <div class="team">— L'équipe Limitless Influence</div>
+      <div class="quote">
+        "Si tu restes prêt, tu n'auras pas à te préparer."
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  © 2025 Limitless Influence — Agence de communication 360°
+</footer>
+
+<!-- ==============================
+     JAVASCRIPT
+============================== -->
+<script>
+  /* ========== STATE ========== */
+  const TOTAL_STEPS = 7; // steps 0→7 (index)
+
+  const answers = {
+    q1: null,
+    q2: 0,
+    q3: 0,
+    q4: 0,
+    q5: null,
+    q6: [],
+    q7: null,
+    q8: '',
+    q9: [],
+    q10: '',
+    q11: '',
+    q12: ''
+  };
+
+  let currentStep = 0;
+
+  /* ========== NAVIGATION ========== */
+  function showStep(n) {
+    document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+    document.getElementById('step-' + n).classList.add('active');
+    currentStep = n;
+    updateProgress(n);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function updateProgress(step) {
+    // steps 0..7, progress shown from step 1 onward
+    const pct = step === 0 ? 0 : Math.round((step / (TOTAL_STEPS - 1)) * 100);
+    document.getElementById('progressBar').style.width = pct + '%';
+    if (step === 0) {
+      document.getElementById('progressLabel').textContent = 'Introduction';
+    } else if (step === TOTAL_STEPS) {
+      document.getElementById('progressLabel').textContent = 'Terminé !';
+    } else {
+      document.getElementById('progressLabel').textContent = 'Étape ' + step + ' / ' + (TOTAL_STEPS - 1);
+    }
+  }
+
+  function goNext(from) {
+    if (!validateStep(from)) return;
+    collectStep(from);
+    if (from === 5) buildRecap();   // before showing recap
+    showStep(from + 1);
+  }
+
+  function goPrev(from) {
+    showStep(from - 1);
+  }
+
+  /* ========== VALIDATION ========== */
+  function validateStep(step) {
+    let valid = true;
+
+    const hide = id => { const el = document.getElementById(id); if(el) el.classList.remove('visible'); };
+    const show = id => { const el = document.getElementById(id); if(el) el.classList.add('visible'); };
+
+    if (step === 1) {
+      if (!answers.q1) { show('err-q1'); valid = false; } else hide('err-q1');
+      if (!answers.q2) { show('err-q2'); valid = false; } else hide('err-q2');
+      if (!answers.q3) { show('err-q3'); valid = false; } else hide('err-q3');
+      if (!answers.q4) { show('err-q4'); valid = false; } else hide('err-q4');
+      if (!answers.q5) { show('err-q5'); valid = false; } else hide('err-q5');
+    }
+
+    if (step === 2) {
+      if (answers.q6.length === 0) { show('err-q6'); valid = false; } else hide('err-q6');
+    }
+
+    if (step === 3) {
+      if (answers.q7 === null) { show('err-q7'); valid = false; } else hide('err-q7');
+    }
+
+    if (step === 4) {
+      if (answers.q9.length === 0) { show('err-q9'); valid = false; } else hide('err-q9');
+    }
+
+    return valid;
+  }
+
+  /* ========== COLLECT ANSWERS ========== */
+  function collectStep(step) {
+    if (step === 3) {
+      answers.q8 = document.getElementById('q8').value.trim();
+    }
+    if (step === 4) {
+      answers.q10 = document.getElementById('q10').value.trim();
+      answers.q11 = document.getElementById('q11').value.trim();
+    }
+    if (step === 5) {
+      answers.q12 = document.getElementById('q12').value.trim();
+    }
+  }
+
+  /* ========== RADIO ========== */
+  function selectRadio(el, groupId, value) {
+    document.querySelectorAll('#' + groupId + ' .radio-option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+    answers[groupId] = value;
+
+    const err = document.getElementById('err-' + groupId);
+    if (err) err.classList.remove('visible');
+  }
+
+  /* ========== STARS ========== */
+  function setStar(qid, val) {
+    answers[qid] = val;
+    const container = document.getElementById('stars-' + qid);
+    container.dataset.value = val;
+    container.querySelectorAll('.star').forEach((s, i) => {
+      s.classList.toggle('lit', i < val);
+    });
+    const err = document.getElementById('err-' + qid);
+    if (err) err.classList.remove('visible');
+  }
+
+  /* ========== CHECKBOX ========== */
+  function toggleCheck(el, groupId) {
+    const cb = el.querySelector('input[type="checkbox"]');
+    cb.checked = !cb.checked;
+    el.classList.toggle('checked', cb.checked);
+
+    const val = cb.value;
+    if (cb.checked) {
+      if (!answers[groupId].includes(val)) answers[groupId].push(val);
+    } else {
+      answers[groupId] = answers[groupId].filter(v => v !== val);
+    }
+
+    const err = document.getElementById('err-' + groupId);
+    if (err && answers[groupId].length > 0) err.classList.remove('visible');
+  }
+
+  /* ========== NPS ========== */
+  function setNPS(val) {
+    answers.q7 = val;
+    document.querySelectorAll('.nps-btn').forEach((b, i) => {
+      b.classList.toggle('selected-nps', i === val);
+    });
+    document.getElementById('err-q7').classList.remove('visible');
+  }
+
+  /* ========== SCORE COMPUTATION ========== */
+  function computeSatisfactionScore() {
+    // Q1 → 5pts scale
+    const q1Map = { 'Très satisfait': 5, 'Satisfait': 4, 'Moyennement satisfait': 3, 'Peu satisfait': 2, 'Pas satisfait': 1 };
+    // Q5 → 5pts scale
+    const q5Map = { 'Tout à fait': 5, 'En grande partie': 4, 'Moyennement': 3, 'Peu': 2, 'Pas du tout': 1 };
+
+    const pts = [
+      (q1Map[answers.q1] || 0) / 5,
+      (answers.q2 || 0) / 5,
+      (answers.q3 || 0) / 5,
+      (answers.q4 || 0) / 5,
+      (q5Map[answers.q5] || 0) / 5
+    ];
+
+    const avg = pts.reduce((a, b) => a + b, 0) / pts.length;
+    return Math.round(avg * 100);
+  }
+
+  function getNPSCategory(score) {
+    if (score >= 9) return { label: 'Promoteur', color: '#10B981', bg: '#ECFDF5' };
+    if (score >= 7) return { label: 'Neutre', color: '#F59E0B', bg: '#FFFBEB' };
+    return { label: 'Détracteur', color: '#EF4444', bg: '#FEF2F2' };
+  }
+
+  function getSatLabel(score) {
+    if (score >= 80) return { label: 'Excellent', color: '#10B981', bg: '#ECFDF5' };
+    if (score >= 60) return { label: 'Bon', color: '#F59E0B', bg: '#FFFBEB' };
+    return { label: 'À améliorer', color: '#EF4444', bg: '#FEF2F2' };
+  }
+
+  /* ========== RECAP ========== */
+  function buildRecap() {
+    const sat = computeSatisfactionScore();
+    const npsVal = answers.q7;
+    const npsCat = getNPSCategory(npsVal);
+    const satLbl = getSatLabel(sat);
+
+    // Stars helper
+    const stars = n => '★'.repeat(n) + '☆'.repeat(5 - n);
+
+    // Score cards
+    document.getElementById('scoreGrid').innerHTML = `
+      <div class="score-card sat-card">
+        <div class="score-val">${sat}%</div>
+        <div class="score-label">Score de satisfaction</div>
+        <span class="score-badge" style="background:${satLbl.bg};color:${satLbl.color}">${satLbl.label}</span>
+      </div>
+      <div class="score-card nps-card">
+        <div class="score-val">${npsVal}/10</div>
+        <div class="score-label">Score NPS</div>
+        <span class="score-badge" style="background:${npsCat.bg};color:${npsCat.color}">${npsCat.label}</span>
+      </div>
+      <div class="score-card">
+        <div class="score-val">${((answers.q2 + answers.q3 + answers.q4) / 3).toFixed(1)}/5</div>
+        <div class="score-label">Qualité moyenne</div>
+        <span class="score-badge" style="background:var(--blue-pale);color:var(--blue)">★ Étoiles</span>
+      </div>
+    `;
+
+    // Recap rows
+    const rows = [
+      ['Q1 – Satisfaction globale',         answers.q1 || '—'],
+      ['Q2 – Qualité des prestations',       stars(answers.q2)],
+      ['Q3 – Réactivité',                    stars(answers.q3)],
+      ['Q4 – Qualité des échanges',          stars(answers.q4)],
+      ['Q5 – Résultats vs attentes',         answers.q5 || '—'],
+      ['Q6 – Services utilisés',             answers.q6.join(', ') || '—'],
+      ['Q7 – Score NPS',                     npsVal + ' / 10 (' + npsCat.label + ')'],
+      ['Q8 – Justification NPS',             answers.q8 || '—'],
+      ['Q9 – Points appréciés',              answers.q9.join(', ') || '—'],
+      ['Q10 – Points à améliorer',           answers.q10 || '—'],
+      ['Q11 – Suggestions',                  answers.q11 || '—'],
+      ['Q12 – Témoignage',                   answers.q12 || '—'],
+    ];
+
+    document.getElementById('recapBody').innerHTML = rows.map(([q, a]) =>
+      `<tr><td>${q}</td><td>${a}</td></tr>`
+    ).join('');
+  }
+
+  /* ========== SUBMIT ========== */
+  function submitForm() {
+    showStep(7);
+    updateProgress(7);
+  }
+
+  /* ========== INIT ========== */
+  updateProgress(0);
+</script>
+
+</body>
+</html>
